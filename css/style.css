@@ -7,8 +7,10 @@ body {
   color: #333333;
 }
 
-*:focus {
-  outline: none;
+/* Issue 6: visible focus ring so keyboard users can see where they are */
+*:focus-visible {
+  outline: 3px solid #1f5c4e;
+  outline-offset: 2px;
 }
 
 #header {
