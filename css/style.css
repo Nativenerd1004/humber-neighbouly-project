@@ -48,9 +48,10 @@ body {
   text-decoration: underline;
 }
 
+/* Issue 4: darker green so the weather text passes contrast (4.40 to 6.95) */
 .weather {
   background: #e8f5f1;
-  color: #2e7d6b;
+  color: #1f5c4e;
   padding: 10px 40px;
   font-size: 14px;
 }
@@ -102,8 +103,9 @@ body {
   margin-top: 0;
 }
 
+/* Issue 4: darker grey so the date and place pass contrast (1.84 to 5.5) */
 .event-meta {
-  color: #bbbbbb;
+  color: #666666;
   font-size: 13px;
 }
 
@@ -113,9 +115,10 @@ body {
   overflow: hidden;
 }
 
+/* Issue 4: darker red so spots left passes contrast (2.86 to 5.39) */
 .spots {
   font-weight: bold;
-  color: #e57373;
+  color: #c62828;
 }
 
 .rsvp-btn {
@@ -147,8 +150,9 @@ body {
   cursor: pointer;
 }
 
+/* Issue 4: darker green so the thank-you message passes contrast (2.01 to 5.13) */
 .success {
-  color: #81c784;
+  color: #2e7d32;
   margin-top: 10px;
 }
 
@@ -157,8 +161,9 @@ body {
   font-size: 14px;
 }
 
+/* Issue 4: darker grey so the About text passes contrast (2.32 to 5.74) */
 .about-text {
-  color: #aaaaaa;
+  color: #666666;
   width: 700px;
 }
 
