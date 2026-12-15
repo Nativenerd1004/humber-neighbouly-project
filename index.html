@@ -36,11 +36,22 @@
   <div style="clear:both"></div>
 
   <h4 id="rsvp">RSVP for an event</h4>
+
+  <!-- Issue 3: each field now has a label so screen readers can name it -->
   <form id="rsvp-form">
+
+    <label for="name">Your name</label>
     <input type="text" id="name" placeholder="Your name">
+
+    <label for="email">Email</label>
     <input type="text" id="email" placeholder="Email">
+
+    <label for="event-select">Event</label>
     <select id="event-select"></select>
+
+    <label for="message">Anything we should know?</label>
     <textarea id="message" placeholder="Anything we should know?"></textarea>
+    
     <button type="submit" class="submit">Send RSVP</button>
   </form>
   <div id="success" class="success"></div>
