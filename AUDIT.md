@@ -241,7 +241,7 @@ Medium (the search works, but only if the capital letters match, so most searche
 Every event card says "0 spots left", even events that still have spots. The full event never shows "Full".
 
 ### Where
-In js/app.js, in the `renderEvents` function, on the `if (ev.spotsLeft = 0)` line. It should be ===.
+In js/app.js, in the `renderEvents` function, on the `if (ev.spotsLeft = 0)` line. It should be ==.
 
 ### Evidence
 All 8 cards show "0 spots left", but data/events.json has other numbers (Pottery 4, Board Game Night 15).
@@ -250,7 +250,7 @@ All 8 cards show "0 spots left", but data/events.json has other numbers (Pottery
 Every user. They may think all events are full and not sign up, so the centre loses sign-ups.
 
 ### Root Cause
-The code uses `=` (set) instead of `===` (compare)
+The code uses `=` (set) instead of `==` (compare)
 
 ### Severity
 High (every event shows the wrong number, so people may not sign up for events that have space)
@@ -274,3 +274,36 @@ The `renderEvents` function never checks if the list is empty, so there is no "N
 
 ### Severity
 Low (the search still works; it just doesn't tell people that nothing was found)
+
+## Issues 15
+Feature pitch (Add to Calendar): see GitHub Issue 15.
+
+## Issues 16
+
+### What
+When a form is filled and reserved, it doesn't appear under the recent RSVPs.
+
+### Where
+In js/app.js
+
+### Evidence
+In console it says Uncaught SyntaxError: "[object Object]" is not valid JSON.
+
+
+### Who it affects
+Every visitor who makes a reservation won't see their recent reservations. 
+
+
+### Root Cause
+The code saves the RSVPs with `localStorage.setItem('rsvps', rsvps)`, which is missing the `JSON.stringify` and also the `e.preventDefault();` that stops the reload. 
+
+### Severity
+High (every visitor who sends an RSVP can't see what they already submitted or reserved for)
+
+
+
+
+# New Issues Findings not yet on Github
+
+## Tab skips the header links (Events, RSVP, About) and the RSVP buttons on the cards
+While fixing the focus-visible, I found this issue and I'll add to the issues later.
