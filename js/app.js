@@ -35,7 +35,8 @@ function renderEvents(list) {
   for (var i = 0; i < list.length; i++) {
     var ev = list[i];
     var status;
-    if (ev.spotsLeft = 0) {
+    // Issue 13: == compares the number; = was setting every event to 0 learnt from Session 9th Class with Faith. 
+    if (ev.spotsLeft == 0) {
       status = 'Full';
     } else {
       status = ev.spotsLeft + ' spots left';
