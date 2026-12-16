@@ -35,7 +35,8 @@ function renderEvents(list) {
   for (var i = 0; i < list.length; i++) {
     var ev = list[i];
     var status;
-    // Issue 13: == compares the number; = was setting every event to 0 learnt from Session 9th Class with Faith. 
+
+    // Issue 13: == compares the number; = was setting every event to 0 learnt from Session 9th Class with Faith to use ==. 
     if (ev.spotsLeft == 0) {
       status = 'Full';
     } else {
@@ -108,6 +109,10 @@ function loadWeather() {
 
 // RSVP form
 document.getElementById('rsvp-form').addEventListener('submit', function (e) {
+
+   // Issue 16: stop the form reloading the page so the RSVP stays on screen
+  e.preventDefault();
+
   var name = document.getElementById('name').value;
   var email = document.getElementById('email').value;
   var eventId = document.getElementById('event-select').value;
@@ -122,7 +127,9 @@ document.getElementById('rsvp-form').addEventListener('submit', function (e) {
   }
 
   rsvps.push({ name: name, email: email, event: ev.title });
-  localStorage.setItem('rsvps', rsvps);
+
+  // Issue 16: JSON.stringify turns the RSVP list into text so it saves properly
+  localStorage.setItem('rsvps', JSON.stringify(rsvps));
 
   document.getElementById('success').innerHTML = 'Thanks ' + name + ', see you there!';
   renderRecent();
