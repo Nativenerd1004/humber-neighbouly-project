@@ -158,8 +158,9 @@ body {
   margin-top: 10px;
 }
 
+/* Issue 4: darker grey so the recent RSVP names pass contrast (2.84 to 5.74) */
 #recent-list li {
-  color: #999999;
+  color: #666666;
   font-size: 14px;
 }
 
