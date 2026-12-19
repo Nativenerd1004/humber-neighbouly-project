@@ -383,6 +383,14 @@ The `<head>` in index.html has no `<link rel="icon">`, so the browser asks for f
 Low (nothing breaks for visitors; it's a missing tab icon and one Console error on every load)
 
 
+## Issues 20
+
+Constraint card (dark mode): see GitHub Issue 20.
+
+
+
+
+
 
 
 
@@ -415,9 +423,6 @@ Low (nothing breaks for visitors; it's a missing tab icon and one Console error 
 
 ## Tab skips the header links (Events, RSVP, About) and the RSVP buttons on the cards
 While fixing the focus-visible, I found this issue and I'll add to the issues later.
-
-## GET .../favicon.ico 404
-After fixing the api key issue, i found this. 
 
 
 ### What
