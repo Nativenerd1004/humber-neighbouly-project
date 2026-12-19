@@ -300,10 +300,51 @@ The code saves the RSVPs with `localStorage.setItem('rsvps', rsvps)`, which is m
 ### Severity
 High (every visitor who sends an RSVP can't see what they already submitted or reserved for)
 
+## Issues 17
+
+### What
+The site shows its newsletter API key in the browser Console, so any visitor can see it.
+
+### Where
+In js/app.js.
 
 
+### Evidence
+When the page loads, the console prints, newsletter key loaded DEMO-KEY-not-real-123.
+
+
+### Who it affects
+The Neighbourly Community Centre, which owns the newsletter platform, and its subscribers. 
+Someone with malicious intent who copies the key could send emails as Neighbourly or use up the account.
+
+
+### Root Cause
+The key is written straight into the front-end code, so the key can't stay secret even without the console.log because it 
+is downloaded into every visitors browser.
+
+
+### Severity
+High (Because it is a security issue. It doesn't stop anyone using the site, but anyone can copy the key and misuse the centre's newsletter account)
 
 # New Issues Findings not yet on Github
 
 ## Tab skips the header links (Events, RSVP, About) and the RSVP buttons on the cards
 While fixing the focus-visible, I found this issue and I'll add to the issues later.
+
+
+### What
+
+
+### Where
+
+
+### Evidence
+
+
+### Who it affects
+
+
+### Root Cause
+
+
+### Severity
