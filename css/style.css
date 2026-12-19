@@ -59,13 +59,17 @@ body {
 }
 
 .container {
-  width: 1100px;
+  /* Issue 10: max-width lets it shrink on phones */
+  max-width: 1100px;
   margin: 0 auto;
   padding: 20px;
 }
 
 #search {
-  width: 400px;
+  /* Issue 10: fill the space but never wider than 400px */
+  width: 100%;
+  max-width: 400px;
+  box-sizing: border-box;
   padding: 10px;
   font-size: 16px;
   border: 1px solid #dddddd;
@@ -135,8 +139,11 @@ body {
 #rsvp-form input,
 #rsvp-form select,
 #rsvp-form textarea {
+  /* Issue 10: fill the space but never wider than 500px */
   display: block;
-  width: 500px;
+  width: 100%;
+  max-width: 500px;
+  box-sizing: border-box;
   padding: 10px;
   margin-bottom: 12px;
   font-size: 16px;
@@ -167,7 +174,7 @@ body {
 /* Issue 4: darker grey so the About text passes contrast (2.32 to 5.74) */
 .about-text {
   color: #666666;
-  width: 700px;
+  max-width: 700px;
 }
 
 #footer {
@@ -176,4 +183,38 @@ body {
   text-align: center;
   padding: 20px;
   margin-top: 40px;
+}
+
+/* Issue 10: phone layout, for screens 600px wide or less */
+@media (max-width: 600px) {
+  #header {
+    height: auto;
+    padding: 10px 20px;
+    overflow: hidden;
+  }
+
+  .nav {
+    float: none;
+    clear: both;
+    margin-top: 10px;
+  }
+
+  .nav-item {
+    margin-left: 0;
+    margin-right: 20px;
+  }
+
+  .weather {
+    padding: 10px 20px;
+
+  }
+
+  .card {
+    float: none;
+    width: auto;
+    height: auto;
+    margin: 0 0 20px 0;
+  }
+
+  
 }
