@@ -31,7 +31,9 @@
 
 <!-- Issue 5: main marks the main content so screen readers can jump to it -->
 <main class="container">
-  <h1>Upcoming Events</h1>
+
+  <!-- Issue 8: one h1 for the site, h2 for each section, h3 for the cards -->
+  <h2>Upcoming Events</h2>
 
   <input type="text" id="search" placeholder="Search events">
 
@@ -46,7 +48,7 @@
 
   <div style="clear:both"></div>
 
-  <h4 id="rsvp">RSVP for an event</h4>
+  <h2 id="rsvp">RSVP for an event</h2>
 
   <!-- Issue 3: each field now has a label so screen readers can name it -->
   <form id="rsvp-form">
@@ -68,12 +70,16 @@
   <div id="success" class="success"></div>
 
   <div id="recent">
-    <h4>Recent RSVPs</h4>
+
+    <!-- Issue 8: one h1 for the site, h2 for each section, h3 for the cards -->
+    <h2>Recent RSVPs</h2>
     <ul id="recent-list"></ul>
   </div>
 
   <div id="about">
-    <h4>About Neighbourly</h4>
+
+    <!-- Issue 3: each field now has a label so screen readers can name it -->
+    <h2>About Neighbourly</h2>
     <p class="about-text">Neighbourly is the events board for our community centre. Workshops, socials and sports for every age. All events are free unless noted.</p>
   </div>
 </main>
