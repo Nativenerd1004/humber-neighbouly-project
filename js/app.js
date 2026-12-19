@@ -97,9 +97,14 @@ for (var b = 0; b < buttons.length; b++) {
 
 // weather for the centre (Toronto)
 function loadWeather() {
-  fetch('http://api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&current=temperature_2m')
+  // Issue 9: https so the secure site doesn't block the weather request
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=43.65&longitude=-79.38&current=temperature_2m')
+
     .then(function (response) {
-      var data = response.json();
+    // Issue 9: return the promise so the next .then waits for the data
+      return response.json();
+    })
+    .then(function(data) {
       document.getElementById('weather').innerHTML =
         'Today at the centre: ' + data.current.temperature_2m + '&deg;C';
     });
