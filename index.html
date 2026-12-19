@@ -13,6 +13,9 @@
  <meta name="description" content="Neighbourly is the events board for our community centre: free workshops, socials and sports for every age.">
 <link rel="stylesheet" href="css/style.css">
 
+<!-- Issue 2: start downloading events.json straight away instead of waiting for app.js -->
+ <link rel="preload" href="data/events.json" as="fetch" crossorigin>
+
 <!-- Issue 19: use the logo as the tab icon so the browser stops asking for favicon.ico -->
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 </head>
@@ -81,7 +84,7 @@
 
   <div id="about">
 
-    <!-- Issue 3: each field now has a label so screen readers can name it -->
+     <!-- Issue 8: one h1 for the site, h2 for each section, h3 for the cards -->
     <h2>About Neighbourly</h2>
     <p class="about-text">Neighbourly is the events board for our community centre. Workshops, socials and sports for every age. All events are free unless noted.</p>
   </div>

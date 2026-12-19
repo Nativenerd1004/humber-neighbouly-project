@@ -34,6 +34,16 @@ GitHub Pages caches files for only 10 minutes; the style.css must load before th
 ### Severity
 Low (the site still loads; these are small warnings users barely notice)
 
+#### Fixed
+Events.json now preloads from the `<head>`, so it downloads at the same time as app.js instead of after it.
+
+#### Not fixed because
+- GitHub Pages sets the 10-minute cache and gives no way to change it.
+- A longer cache would also keep visitors on old files after updates.
+- style.css blocking the page is on purpose, so visitors don't see an unstyled page first, 
+and the file is only about 3 KB.
+
+
 ## Issues 3
 
 ### What
