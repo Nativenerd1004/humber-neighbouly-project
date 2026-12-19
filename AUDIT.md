@@ -352,6 +352,28 @@ It doesn't use textContent, which would show the name as plain text.
 High (Security Issue, however, it doesn't stop anyone using the site, but harmful code typed as a name can steal visitors' details)
 
 
+## Issues 19
+
+### What
+The site has no tab icon, so the browser shows a plain globe in the tab and the console shows a `GET https://nativenerd1004.github.io/favicon.ico 404 (Not Found)`.
+
+### Where
+In index.html.
+
+### Evidence
+DevTools > Network: the request for favicon.ico has status 404 on every page load, and the browser tab shows a grey globe instead of a logo.
+
+### Who it affects
+Every visitor: the tab and bookmarks show a grey globe instead of the Neighbourly logo, so the site is harder to spot among open tabs.
+
+### Root Cause
+The `<head>` in index.html has no `<link rel="icon">`, so the browser asks for favicon.ico, which doesn't exist.
+
+### Severity
+Low (nothing breaks for visitors; it's a missing tab icon and one Console error on every load)
+
+
+
 
 
 
