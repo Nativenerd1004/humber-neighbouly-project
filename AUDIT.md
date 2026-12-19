@@ -326,10 +326,66 @@ is downloaded into every visitors browser.
 ### Severity
 High (Because it is a security issue. It doesn't stop anyone using the site, but anyone can copy the key and misuse the centre's newsletter account)
 
+## Issues 18
+
+### What
+Whatever a visitor types as their name is treated as code: 
+typing `<b>hi</b>` shows "hi" in bold in the thank-you message and Recent RSVPs.
+
+
+### Where
+In js/app.js.
+
+
+### Evidence
+Typing `<b>hi</b>` as the RSVP name and sending it shows "hi" in bold, with no tags, in the thank-you message and in Recent RSVPs.
+
+
+### Who it affects
+Anyone who uses the same browser after someone typed harmful code as a name, such as a shared computer at the centre.
+
+### Root Cause
+The code puts the typed name straight into innerHTML, which reads it as HTML. 
+It doesn't use textContent, which would show the name as plain text.
+
+### Severity
+High (Security Issue, however, it doesn't stop anyone using the site, but harmful code typed as a name can steal visitors' details)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # New Issues Findings not yet on Github
 
 ## Tab skips the header links (Events, RSVP, About) and the RSVP buttons on the cards
 While fixing the focus-visible, I found this issue and I'll add to the issues later.
+
+## GET .../favicon.ico 404
+After fixing the api key issue, i found this. 
 
 
 ### What
