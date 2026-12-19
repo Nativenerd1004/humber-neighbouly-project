@@ -30,6 +30,12 @@ function sortEvents() {
 function renderEvents(list) {
   var container = document.getElementById('events');
   container.innerHTML = '';
+
+   // Issue 14: show a message when nothing matches, instead of a blank space
+  if (list.length === 0) {
+    container.textContent = "No events found. Try a different word.";
+    return;
+  }
   for (var i = 0; i < list.length; i++) {
     var ev = list[i];
     var status;
