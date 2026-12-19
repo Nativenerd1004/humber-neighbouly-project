@@ -1,9 +1,7 @@
 // Neighbourly events app
 // v0.3 - last updated by contractor
 
-// TODO: move this somewhere safe before launch
-var NEWSLETTER_API_KEY = 'DEMO-KEY-not-real-123';
-console.log('newsletter key loaded', NEWSLETTER_API_KEY);
+// Issue 17: removed the newsletter API key; a real key belongs on a server, never in front-end code and since we have no server for this project, I deleted it.
 
 var events = [];
 var rsvps = [];
