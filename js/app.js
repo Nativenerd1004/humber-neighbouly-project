@@ -129,7 +129,8 @@ document.getElementById('rsvp-form').addEventListener('submit', function (e) {
   // Issue 16: JSON.stringify turns the RSVP list into text so it saves properly
   localStorage.setItem('rsvps', JSON.stringify(rsvps));
 
-  document.getElementById('success').innerHTML = 'Thanks ' + name + ', see you there!';
+  // Issue 18: textContent shows the typed name as plain text, so typed code can't run
+  document.getElementById('success').textContent = 'Thanks ' + name + ', see you there!';
   renderRecent();
 });
 
@@ -138,7 +139,11 @@ function renderRecent() {
   var list = document.getElementById('recent-list');
   list.innerHTML = '';
   for (var i = 0; i < rsvps.length; i++) {
-    list.innerHTML += '<li>' + rsvps[i].name + ' is going to ' + rsvps[i].event + '</li>';
+   
+     // Issue 18: build each <li> and fill it with textContent, so names can't run as code
+    var li = document.createElement('li');
+    li.textContent = rsvps[i].name + ' is going to ' + rsvps[i].event;
+    list.appendChild(li);
   }
 }
 
