@@ -421,6 +421,9 @@ Constraint card (dark mode): see GitHub Issue 20.
 
 # New Issues Findings not yet on Github
 
+## Go to top link in the footer is default blue on green, fails contrast (1.91 light, 2.06 dark)
+## Go to top link in the footer is default blue on green, fails contrast (1.91 light, 2.06 dark)
+
 ## Tab skips the header links (Events, RSVP, About) and the RSVP buttons on the cards
 While fixing the focus-visible, I found this issue and I'll add to the issues later.
 
