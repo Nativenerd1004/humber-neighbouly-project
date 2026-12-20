@@ -159,10 +159,50 @@ function renderRecent() {
   }
 }
 
+// Issue 20: dark mode toggle
+const toggleButton = document.querySelector('#theme-toggle');
+const theBody = document.querySelector('body');
+
+// Issue 20: put the chosen theme on the page and change the button words
+function applyTheme(theme) {
+  if (theme === 'dark') {
+    theBody.classList.add('dark-theme');
+    toggleButton.textContent = 'Light mode';
+  } else {
+    theBody.classList.remove('dark-theme');
+    toggleButton.textContent = 'Dark mode';
+  }
+
+}
+
+// Issue 20: on click, switch to the other theme and remember the choice
+toggleButton.addEventListener('click', () => {
+  let newTheme = 'dark';
+  if(theBody.classList.contains('dark-theme')) {
+    newTheme = 'light';
+  }
+  applyTheme(newTheme);
+  localStorage.setItem('theme', newTheme);
+} );
+
+// Issue 20: on page load, use the saved choice; on a first visit, follow the computer's setting
+function loadTheme () {
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme) {
+    applyTheme(savedTheme);
+  } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    applyTheme('dark');
+  } else {
+    applyTheme('light');
+  }
+}
+
+
 function init() {
   loadEvents();
   loadWeather();
   renderRecent();
+  loadTheme();
 }
 
 init();
