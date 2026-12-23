@@ -241,10 +241,88 @@ function makeBookingItem(booking) {
   li.appendChild(title);
 
   var info = document.createElement('p');
-  info.textContent = booking.date + ' · ' + booking.location;
   li.appendChild(info);
 
+  // Issue 15: invalid input, no real date means no calendar buttons
+  var date = parseEventDate(booking.date);
+  if (!date) {
+    info.textContent = 'This event has no date yet.';
+    return li;
+  }
+  info.textContent = booking.date + ' · ' + booking.location;
+
+  var google = document.createElement('a');
+  google.className = 'calendar-btn';
+  google.href = googleCalendarLink(booking, date);
+  google.target = '_blank';
+  google.rel = 'noopener';
+  google.textContent = 'Add to Google Calendar';
+  li.appendChild(google);
+
+  var apple = document.createElement('button');
+  apple.type = 'button';
+  apple.className = 'calendar-btn';
+  apple.textContent = 'Add to Apple Calendar';
+  apple.addEventListener('click', function () {
+    downloadCalendarFile(booking, date);
+  });
+  li.appendChild(apple);
+
   return li;
+}
+
+// Issue 15: calendars want the date written like 20261205
+function calendarDate(date) {
+  var month = String(date.getMonth() + 1).padStart(2, '0');
+  var day = String(date.getDate()).padStart(2, '0');
+  return date.getFullYear() + month + day;
+}
+
+// Issue 15: the events have no start time, so they are all-day events that end the next day
+function nextDay(date) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1);
+}
+
+// Issue 15: Google Calendar opens with the event filled in from this link
+function googleCalendarLink(booking, date) {
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+    '&text=' + encodeURIComponent(booking.title) +
+    '&dates=' + calendarDate(date) + '/' + calendarDate(nextDay(date)) +
+    '&location=' + encodeURIComponent(booking.location + ' at Neighbourly Community Centre') +
+    '&details=' + encodeURIComponent('Booked on Neighbourly Events.');
+}
+
+// Issue 15: Apple Calendar opens a .ics file; the alarm reminds them at 9am the day before
+function downloadCalendarFile(booking, date) {
+  var lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Neighbourly//Events//EN',
+    'BEGIN:VEVENT',
+    'UID:neighbourly-event-' + booking.id + '@neighbourly',
+    'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z',
+    'DTSTART;VALUE=DATE:' + calendarDate(date),
+    'DTEND;VALUE=DATE:' + calendarDate(nextDay(date)),
+    'SUMMARY:' + calendarText(booking.title),
+    'LOCATION:' + calendarText(booking.location + ' at Neighbourly Community Centre'),
+    'BEGIN:VALARM',
+    'ACTION:DISPLAY',
+    'DESCRIPTION:' + calendarText(booking.title + ' is tomorrow'),
+    'TRIGGER:-PT15H',
+    'END:VALARM',
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ];
+  var file = new Blob([lines.join('\r\n')], { type: 'text/calendar' });
+  var link = document.createElement('a');
+  link.href = URL.createObjectURL(file);
+  link.download = booking.title + '.ics';
+  link.click();
+}
+
+// Issue 15: commas and semicolons have a meaning inside .ics files, so they need a \ in front
+function calendarText(text) {
+  return String(text).replace(/\\/g, '\\\\').replace(/,/g, '\\,').replace(/;/g, '\\;');
 }
 
 function renderRecent() {

@@ -260,6 +260,20 @@ body {
   margin: 0;
 }
 
+/* Issue 15: Add to Google Calendar is a link and Add to Apple Calendar is a button, so both get the same look */
+.calendar-btn {
+  display: inline-block;
+  background: var(--brand);
+  color: var(--on-brand);
+  border: none;
+  padding: 8px 14px;
+  margin: 10px 8px 0 0;
+  font-family: inherit;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
 #footer {
   background: var(--brand);
   color: var(--on-brand);
