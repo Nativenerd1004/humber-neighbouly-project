@@ -46,13 +46,14 @@ function renderEvents(list) {
     } else {
       status = ev.spotsLeft + ' spots left';
     }
+    // Issue 21: RSVP is a <button> now (it was a div), so Tab can reach it
     container.innerHTML += `
       <div class="card">
         <h3>${ev.title}</h3>
         <div class="event-meta">${ev.date} &middot; ${ev.location} &middot; ${ev.category}</div>
         <p class="event-desc">${ev.description}</p>
         <div class="spots">${status}</div>
-        <div class="rsvp-btn" onclick="goToRsvp(${ev.id})">RSVP</div>
+        <button type="button" class="rsvp-btn" onclick="goToRsvp(${ev.id})">RSVP</button>
       </div>
     `;
   }
@@ -68,6 +69,8 @@ function fillEventSelect() {
 function goToRsvp(id) {
   document.getElementById('event-select').value = id;
   location.href = '#rsvp';
+  // Issue 21: move the keyboard to the name box, so keyboard users can type straight away
+  document.getElementById('name').focus();
 }
 
 // search

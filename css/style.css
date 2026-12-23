@@ -80,6 +80,8 @@ body {
   margin-left: 30px;
   font-size: 18px;
   cursor: pointer;
+  /* Issue 21: the links look the same as before, no underline until hover */
+  text-decoration: none;
 }
 
 .nav-item:hover {
@@ -181,6 +183,10 @@ body {
   padding: 8px 14px;
   margin-top: 10px;
   cursor: pointer;
+  /* Issue 21: it's a button now, so take off the default button border and font */
+  border: none;
+  font-family: inherit;
+  font-size: 16px;
 }
 
 #rsvp-form input,

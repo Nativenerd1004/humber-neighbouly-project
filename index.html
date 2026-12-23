@@ -27,9 +27,10 @@
   <img src="img/logo.svg" class="logo" alt="">
   <h1>Neighbourly.</h1>
   <div class="nav">
-    <div class="nav-item" onclick="location.href='#events'">Events</div>
-    <div class="nav-item" onclick="location.href='#rsvp'">RSVP</div>
-    <div class="nav-item" onclick="location.href='#about'">About</div>
+    <!-- Issue 21: real links instead of divs, so Tab can reach them -->
+    <a class="nav-item" href="#events">Events</a>
+    <a class="nav-item" href="#rsvp">RSVP</a>
+    <a class="nav-item" href="#about">About</a>
     
      <!-- Issue 20: switch between light and dark mode -->
     <button id="theme-toggle" class="theme-toggle" type="button">Dark mode</button>
