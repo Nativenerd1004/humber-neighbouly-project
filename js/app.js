@@ -130,8 +130,10 @@ document.getElementById('rsvp-form').addEventListener('submit', function (e) {
   var email = document.getElementById('email').value;
   var eventId = document.getElementById('event-select').value;
 
-  if (name == '') {
+  // Issue 22: return stops the form here, so an RSVP with no name (or only spaces) is never saved
+  if (name.trim() == '') {
     alert('Please enter your name');
+    return;
   }
 
   var ev;
