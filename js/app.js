@@ -183,7 +183,69 @@ document.getElementById('rsvp-form').addEventListener('submit', function (e) {
   // Issue 18: textContent shows the typed name as plain text, so typed code can't run
   document.getElementById('success').textContent = 'Thanks ' + name + ', see you there!';
   renderRecent();
+
+  // Issue 15: add the event to My bookings
+  saveBooking(ev);
+  renderBookings();
 });
+
+// Issue 15: read the saved bookings; null means the saved data is broken
+function getBookings() {
+  try {
+    var saved = JSON.parse(localStorage.getItem('bookings')) || [];
+    if (Array.isArray(saved)) return saved;
+    return null;
+  } catch (error) {
+    return null;
+  }
+}
+
+// Issue 15: save the title, date and place of the booked event, once per event
+function saveBooking(ev) {
+  var bookings = getBookings() || [];
+  for (var i = 0; i < bookings.length; i++) {
+    if (bookings[i].id == ev.id) return;
+  }
+  bookings.push({ id: ev.id, title: ev.title, date: ev.date, location: ev.location });
+  localStorage.setItem('bookings', JSON.stringify(bookings));
+}
+
+// Issue 15: show My bookings, with the empty and error messages
+function renderBookings() {
+  var status = document.getElementById('bookings-status');
+  var list = document.getElementById('bookings-list');
+  list.innerHTML = '';
+  var bookings = getBookings();
+
+  if (bookings === null) {
+    status.textContent = "Couldn't load your bookings. Please refresh the page.";
+    return;
+  }
+  if (bookings.length === 0) {
+    status.textContent = 'No bookings yet. RSVP to an event to add it to your calendar.';
+    return;
+  }
+  status.textContent = '';
+  for (var i = 0; i < bookings.length; i++) {
+    list.appendChild(makeBookingItem(bookings[i]));
+  }
+}
+
+// Issue 15: one booking in the list, built with textContent like Issue 18
+function makeBookingItem(booking) {
+  var li = document.createElement('li');
+  li.className = 'booking';
+
+  var title = document.createElement('h3');
+  title.textContent = booking.title;
+  li.appendChild(title);
+
+  var info = document.createElement('p');
+  info.textContent = booking.date + ' · ' + booking.location;
+  li.appendChild(info);
+
+  return li;
+}
 
 function renderRecent() {
   rsvps = JSON.parse(localStorage.getItem('rsvps')) || [];
@@ -241,6 +303,7 @@ function init() {
   loadEvents();
   loadWeather();
   renderRecent();
+  renderBookings();
   loadTheme();
 }
 
