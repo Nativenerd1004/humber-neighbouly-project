@@ -548,3 +548,23 @@ The fetch has no `.catch()`, so nothing happens when the request fails.
 
 ### Severity
 Low (the weather is extra information, and people can still find and join events without it)
+
+## Issues 29
+
+### What
+When the events load, the RSVP form and everything under it jumps down the page. There is also no message while the events are loading, and no message if they fail to load.
+
+### Where
+In index.html (the empty `<div id="events">`) and in js/app.js (`loadEvents` and `renderEvents`).
+
+### Evidence
+Lighthouse (Desktop) on the live site after Issues 21 to 28: Performance 80, Cumulative Layout Shift 0.437, and the element that moves is `form#rsvp-form`. Lighthouse on the starter code (run locally) shows the same shift (0.388), so it was there from the start.
+
+### Who it affects
+Every visitor, especially on slow internet: if they start reading or clicking near the form, it moves away from under their finger.
+
+### Root Cause
+The events box starts empty and the cards are only added after events.json loads, so everything below gets pushed down. Nothing holds the space while loading, and `loadEvents` has no `.catch()`.
+
+### Severity
+Medium (nothing breaks, but the page jumps and people can click the wrong thing)
