@@ -17,6 +17,12 @@ function loadEvents() {
       renderEvents(events);
       fillEventSelect();
       console.log('events', events);
+    })
+    // Issue 29: if events.json doesn't load, say so instead of "Loading events…" forever
+    .catch(function () {
+      var container = document.getElementById('events');
+      container.classList.remove('events-loading');
+      container.textContent = "Couldn't load the events. Please refresh the page.";
     });
 }
 
@@ -50,6 +56,8 @@ function sortEvents() {
 function renderEvents(list) {
   var container = document.getElementById('events');
   container.innerHTML = '';
+  // Issue 29: the events are here, so the space held for loading isn't needed any more
+  container.classList.remove('events-loading');
 
    // Issue 14: show a message when nothing matches, instead of a blank space
   if (list.length === 0) {

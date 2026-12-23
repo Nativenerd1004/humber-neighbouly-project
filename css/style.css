@@ -145,6 +145,12 @@ body {
   color: var(--on-brand);
 }
 
+/* Issue 29: hold a full screen of space while loading, so the form starts below the screen and doesn't jump */
+.events-loading {
+  min-height: 100vh;
+  color: var(--muted);
+}
+
 .card {
   float: left;
   width: 340px;
