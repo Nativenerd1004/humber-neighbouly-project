@@ -20,10 +20,30 @@ function loadEvents() {
     });
 }
 
+// Issue 27: turn "12/5/2026" (month/day/year) into a real date, or null if it isn't a real date
+function parseEventDate(text) {
+  var parts = String(text).split('/');
+  if (parts.length !== 3) return null;
+  var month = Number(parts[0]);
+  var day = Number(parts[1]);
+  var year = Number(parts[2]);
+  var date = new Date(year, month - 1, day);
+  // new Date turns 2/30 into March 2, so check the day and month didn't change
+  if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) {
+    return null;
+  }
+  return date;
+}
+
+// Issue 27: sort by real dates; comparing the text put 2027 first and "12/22" before "12/5"
 function sortEvents() {
   events.sort(function (a, b) {
-    if (a.date > b.date) return 1;
-    return -1;
+    var dateA = parseEventDate(a.date);
+    var dateB = parseEventDate(b.date);
+    // events with no real date go to the end
+    if (!dateA) return 1;
+    if (!dateB) return -1;
+    return dateA - dateB;
   });
 }
 
