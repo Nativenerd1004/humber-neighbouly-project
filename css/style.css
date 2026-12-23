@@ -238,6 +238,11 @@ body {
   margin-top: 40px;
 }
 
+/* Issue 23: white like the footer text, so Go to top passes contrast on the green (1.91 to 4.93) */
+#footer a {
+  color: var(--on-brand);
+}
+
 /* Issue 10: phone layout, for screens 600px wide or less */
 @media (max-width: 600px) {
   #header {
