@@ -389,58 +389,162 @@ Constraint card (dark mode): see GitHub Issue 20.
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# New Issues Findings not yet on Github
-
-## Go to top link in the footer is default blue on green, fails contrast (1.91 light, 2.06 dark)
-## Go to top link in the footer is default blue on green, fails contrast (1.91 light, 2.06 dark)
-
-## Tab skips the header links (Events, RSVP, About) and the RSVP buttons on the cards
-While fixing the focus-visible, I found this issue and I'll add to the issues later.
-
+## Issues 21
 
 ### What
-
+Pressing Tab skips the header links (Events, RSVP, About) and the RSVP button on every event card, so keyboard users can't use them.
 
 ### Where
-
+In index.html (the header links) and in js/app.js (the card RSVP button is made in `renderEvents`).
 
 ### Evidence
-
+Website: pressing Tab from the top goes from the Dark mode button straight to the search box, and from the filter buttons straight to the form. It never stops on Events, RSVP, About or the RSVP buttons on the cards. I found this while fixing the focus ring in Issue 6.
 
 ### Who it affects
-
+People who use a keyboard to navigate, and screen reader users, because a `<div>` is not announced as a link or a button.
 
 ### Root Cause
-
+They were made with `<div onclick>` as opposed to `<a>` and `<button>`, and a `<div>` can't get keyboard focus.
 
 ### Severity
+Medium (keyboard users can still Tab down to the form, but the menu and the RSVP shortcut on each card don't work for them)
+
+## Issues 22
+
+### What
+Sending the RSVP form with an empty name shows the "Please enter your name" alert, but it still saves the RSVP with no name.
+
+### Where
+In js/app.js, in the RSVP form's submit listener.
+
+### Evidence
+Website: leaving the name empty and pressing Send RSVP shows the alert, then after OK the page still says "Thanks , see you there!" and Recent RSVPs shows " is going to Learn to Skate". localStorage has `{"name":"","email":"","event":"Learn to Skate"}`.
+
+### Who it affects
+The centre, who gets RSVPs with no name, and visitors who think they are booked even though the centre can't tell who they are.
+
+### Root Cause
+The code shows the alert but doesn't `return`, so the rest of the function still runs and saves the RSVP.
+
+### Severity
+Medium (the form works for people who type their name, but empty RSVPs still get saved and shown)
+
+## Issues 23
+
+### What
+The "Go to top" link in the footer is the browser's default link colour on the green footer, so it is hard to read.
+
+### Where
+In style.css (no colour is set for links in `#footer`).
+
+### Evidence
+DevTools contrast ratio: 1.91 in light mode and 2.06 in dark mode. The minimum for normal text is 4.5.
+
+### Who it affects
+People with low vision or colour blindness, and anyone reading on a phone under sunlight.
+
+### Root Cause
+When I added the Go to top link, I didn't give it a colour, so it uses the default link colour, which was never checked against the green.
+
+### Severity
+Low (it's an accessibility issue, but people can still scroll back up without the link)
+
+## Issues 24
+
+### What
+Clicking the word on a filter button (All, Workshops, Social, Sports) shows "No events found". It only works if you click the edge of the button, outside the word.
+
+### Where
+In js/app.js, in the category filter click listener.
+
+### Evidence
+Website: clicking the word "Sports" shows "No events found. Try a different word." Clicking the word "All" does the same, so the events don't come back. Clicking the edge of the Sports button shows Learn to Skate and Pickup Basketball.
+
+### Who it affects
+Everyone who uses the filters, because most people click on the word.
+
+### Root Cause
+The word sits in a `<span>` inside the button. The code reads `e.target.dataset.category`, and when you click the word, `e.target` is the span, which has no data-category, so the category is undefined.
+
+### Severity
+High (the filters look broken for most clicks, and even "All" stops bringing the events back)
+
+## Issues 25
+
+### What
+The filter buttons don't show which category is selected. A button only fills while the mouse is over it.
+
+### Where
+In index.html (the filter buttons), style.css and js/app.js.
+
+### Evidence
+Website: after clicking Social, all four buttons look the same once the mouse moves away. DevTools Elements: the buttons get no class and no aria-pressed when clicked.
+
+### Who it affects
+Everyone using the filters, who can't tell which category they are looking at, and screen reader users, who aren't told which button is on.
+
+### Root Cause
+There is no style for a selected button, and the code never marks the clicked button as selected.
+
+### Severity
+Low (the filter still works, people just can't see which one is on)
+
+## Issues 26
+
+### What
+Search ignores the selected category, and choosing a category ignores the search. They don't work together.
+
+### Where
+In js/app.js, in the search input listener and the category filter listener.
+
+### Evidence
+Website: clicking Sports and then typing "pottery" shows Intro to Pottery, which is a Workshop. Typing "night" and then clicking Social shows Winter Potluck, Holiday Lights Walk and Board Game Night, as opposed to only Board Game Night.
+
+### Who it affects
+Anyone who filters and searches at the same time, especially people looking for one kind of event.
+
+### Root Cause
+Each listener starts again from the full events list, and nothing remembers the selected category or the search text.
+
+### Severity
+Medium (each one works on its own, but together they show the wrong events)
+
+## Issues 27
+
+### What
+The events are in a strange order: the January 2027 events come first, and Intro to Pottery (5 December) comes after Holiday Lights Walk (22 December).
+
+### Where
+In js/app.js, in the `sortEvents` function.
+
+### Evidence
+Website: the cards show Learn to Skate (1/16/2027), Resume Clinic (1/9/2027), Intro to Coding for Seniors (12/10/2026), Pickup Basketball (12/12/2026), Winter Potluck (12/19/2026), Holiday Lights Walk (12/22/2026), Intro to Pottery (12/5/2026), Board Game Night (12/8/2026). The coordinator also said "the events seem to be in a strange order".
+
+### Who it affects
+Every visitor, because the next event coming up is not at the top and people can miss it.
+
+### Root Cause
+The dates are compared as text, not as dates. Text is compared one character at a time like words in a dictionary, so "1/16/2027" comes before "12/10/2026", and "12/22" comes before "12/5".
+
+### Severity
+Medium (all the events still show, but in the wrong order)
+
+## Issues 28
+
+### What
+If the weather can't load, the box stays on "Loading weather…" forever and never says that something went wrong.
+
+### Where
+In js/app.js, in the `loadWeather` function.
+
+### Evidence
+DevTools: with Network set to Offline, running `loadWeather()` leaves the box on "Loading weather…" and the Console shows "Uncaught (in promise) TypeError: Failed to fetch".
+
+### Who it affects
+Every visitor when the weather service is down or their internet drops, because the box looks stuck, which is what the coordinator complained about.
+
+### Root Cause
+The fetch has no `.catch()`, so nothing happens when the request fails.
+
+### Severity
+Low (the weather is extra information, and people can still find and join events without it)
