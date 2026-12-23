@@ -73,18 +73,26 @@ function goToRsvp(id) {
   document.getElementById('name').focus();
 }
 
-// search
-document.getElementById('search').addEventListener('input', function () {
+// Issue 26: remember the selected category, so search and filter can work together
+var currentCategory = 'all';
+
+// Issue 26: one function for both, an event shows only if it matches the search AND the category
+function showEvents() {
   var term = document.getElementById('search').value;
   var results = [];
   for (var i = 0; i < events.length; i++) {
      // Issue 12: compare both in lowercase so "skate" finds "Skate"
-    if (events[i].title.toLowerCase().includes(term.toLowerCase())) {
+    var matchesSearch = events[i].title.toLowerCase().includes(term.toLowerCase());
+    var matchesCategory = currentCategory == 'all' || events[i].category == currentCategory;
+    if (matchesSearch && matchesCategory) {
       results.push(events[i]);
     }
   }
   renderEvents(results);
-});
+}
+
+// search
+document.getElementById('search').addEventListener('input', showEvents);
 
 // category filter
 var buttons = document.querySelectorAll('.filter-btn');
@@ -101,17 +109,9 @@ for (var b = 0; b < buttons.length; b++) {
     e.currentTarget.classList.add('active');
     e.currentTarget.setAttribute('aria-pressed', 'true');
 
-    if (category == 'all') {
-      renderEvents(events);
-      return;
-    }
-    var results = [];
-    for (var i = 0; i < events.length; i++) {
-      if (events[i].category == category) {
-        results.push(events[i]);
-      }
-    }
-    renderEvents(results);
+    // Issue 26: save the category, then show events that match it and the search box
+    currentCategory = category;
+    showEvents();
   });
 }
 
