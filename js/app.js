@@ -147,6 +147,10 @@ function loadWeather() {
     .then(function(data) {
       document.getElementById('weather').innerHTML =
         'Today at the centre: ' + data.current.temperature_2m + '&deg;C';
+    })
+    // Issue 28: if the request fails, say so instead of "Loading weather…" forever
+    .catch(function () {
+      document.getElementById('weather').textContent = "Weather isn't available right now.";
     });
 }
 
