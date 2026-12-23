@@ -92,6 +92,15 @@ for (var b = 0; b < buttons.length; b++) {
   buttons[b].addEventListener('click', function (e) {
     // Issue 24: currentTarget is always the button; target was the <span> when you clicked the word
     var category = e.currentTarget.dataset.category;
+
+    // Issue 25: unpress every button, then fill the one that was clicked
+    for (var j = 0; j < buttons.length; j++) {
+      buttons[j].classList.remove('active');
+      buttons[j].setAttribute('aria-pressed', 'false');
+    }
+    e.currentTarget.classList.add('active');
+    e.currentTarget.setAttribute('aria-pressed', 'true');
+
     if (category == 'all') {
       renderEvents(events);
       return;

@@ -47,11 +47,12 @@
 
   <input type="text" id="search" placeholder="Search events">
 
+  <!-- Issue 25: active fills the selected button, aria-pressed tells screen readers which one is on -->
   <div id="filters">
-    <button class="filter-btn" data-category="all"><span>All</span></button>
-    <button class="filter-btn" data-category="Workshop"><span>Workshops</span></button>
-    <button class="filter-btn" data-category="Social"><span>Social</span></button>
-    <button class="filter-btn" data-category="Sports"><span>Sports</span></button>
+    <button class="filter-btn active" data-category="all" aria-pressed="true"><span>All</span></button>
+    <button class="filter-btn" data-category="Workshop" aria-pressed="false"><span>Workshops</span></button>
+    <button class="filter-btn" data-category="Social" aria-pressed="false"><span>Social</span></button>
+    <button class="filter-btn" data-category="Sports" aria-pressed="false"><span>Sports</span></button>
   </div>
 
   <div id="events"></div>

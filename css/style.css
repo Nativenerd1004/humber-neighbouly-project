@@ -138,7 +138,9 @@ body {
   cursor: pointer;
 }
 
-.filter-btn:hover {
+/* Issue 25: the selected category stays filled, not only on hover */
+.filter-btn:hover,
+.filter-btn.active {
   background: var(--brand);
   color: var(--on-brand);
 }
