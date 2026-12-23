@@ -90,7 +90,8 @@ document.getElementById('search').addEventListener('input', function () {
 var buttons = document.querySelectorAll('.filter-btn');
 for (var b = 0; b < buttons.length; b++) {
   buttons[b].addEventListener('click', function (e) {
-    var category = e.target.dataset.category;
+    // Issue 24: currentTarget is always the button; target was the <span> when you clicked the word
+    var category = e.currentTarget.dataset.category;
     if (category == 'all') {
       renderEvents(events);
       return;
