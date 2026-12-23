@@ -10,6 +10,12 @@ Accessibility 56
 Best Practice 73
 Search Engine Optimization (SEO) 82
 
+#### After fixes (22 Dec, live site, Incognito, no extensions)
+Desktop: Performance 100, Accessibility 100, Best Practice 100, SEO 100
+Mobile: Performance 100, Accessibility 100, Best Practice 100, SEO 100
+
+Performance went down to 80 when I ran it again after Issues 21 to 28, because of a layout shift that was in the starter code too. I logged it as Issue 29, fixed it, and it went back to 100.
+
 
 
 ## Issues 2
